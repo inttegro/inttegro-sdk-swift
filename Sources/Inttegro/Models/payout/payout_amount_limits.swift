@@ -3,10 +3,10 @@ import Foundation
 
 /// Inclusive payout amount range.
 public struct PayoutAmountLimits: Codable, Sendable, Equatable {
-    public var min: Amount
-    public var max: Amount
+    public var min: PayoutLimitValue
+    public var max: PayoutLimitValue
 
-    public init(min: Amount, max: Amount) {
+    public init(min: PayoutLimitValue, max: PayoutLimitValue) {
         self.min = min
         self.max = max
     }

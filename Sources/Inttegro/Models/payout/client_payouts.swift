@@ -21,6 +21,16 @@ public struct Payouts: Sendable {
         try await client.request(method: "POST", path: "/payouts/set_destinations", body: request, options: options, operation: "payouts.set_destinations", field: "settings", authenticated: true)
     }
 
+    /// Set the inclusive GHS payout range in minor currency units.
+    public func setLimits(_ request: SetPayoutLimitsRequest, options: RequestOptions = .init()) async throws -> PayoutSettingsMutation {
+        try await client.request(method: "POST", path: "/payouts/set_limits", body: request, options: options, operation: "payouts.set_limits", field: "settings", authenticated: true)
+    }
+
+    /// Select the balance-transaction aging rule used for payouts.
+    public func setBTAgingSpec(_ request: SetPayoutBTAgingSpecRequest, options: RequestOptions = .init()) async throws -> PayoutSettingsMutation {
+        try await client.request(method: "POST", path: "/payouts/set_bt_aging_spec", body: request, options: options, operation: "payouts.set_bt_aging_spec", field: "settings", authenticated: true)
+    }
+
     /// Get payout settings
     public func settings(options: RequestOptions = .init()) async throws -> PayoutSettingsLookup {
         try await client.request(method: "POST", path: "/payouts/settings", body: EmptyBody(), options: options, operation: "payouts.settings", field: "settings", authenticated: true)

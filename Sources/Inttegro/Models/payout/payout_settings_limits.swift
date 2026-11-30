@@ -3,9 +3,9 @@ import Foundation
 
 /// Platform limits applied to payouts.
 public struct PayoutSettingsLimits: Codable, Sendable, Equatable {
-    public var amount: PayoutAmountLimits
+    public var amount: PayoutAmountLimitsByCurrency
 
-    public init(amount: PayoutAmountLimits) {
+    public init(amount: PayoutAmountLimitsByCurrency) {
         self.amount = amount
     }
 }
