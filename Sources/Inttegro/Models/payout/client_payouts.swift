@@ -21,12 +21,20 @@ public struct Payouts: Sendable {
         try await client.request(method: "POST", path: "/payouts/set_destinations", body: request, options: options, operation: "payouts.set_destinations", field: "settings", authenticated: true)
     }
 
-    /// Set the inclusive GHS payout range in minor currency units.
+    /// Updates the inclusive payout amount range for GHS.
+    ///
+    /// Amounts are integral minor units, so `25000` represents GHS 250.00. The
+    /// minimum must not exceed the maximum, and both values must be permitted by
+    /// the application's operating policy. Returns the effective payout settings.
     public func setLimits(_ request: SetPayoutLimitsRequest, options: RequestOptions = .init()) async throws -> PayoutSettingsMutation {
         try await client.request(method: "POST", path: "/payouts/set_limits", body: request, options: options, operation: "payouts.set_limits", field: "settings", authenticated: true)
     }
 
-    /// Select the balance-transaction aging rule used for payouts.
+    /// Selects when balance transactions become eligible for future payouts.
+    ///
+    /// The selected canonical rule must be permitted by the application's
+    /// operating policy. Changing it does not rewrite payouts that have already
+    /// been created. Returns the effective payout settings.
     public func setBTAgingSpec(_ request: SetPayoutBTAgingSpecRequest, options: RequestOptions = .init()) async throws -> PayoutSettingsMutation {
         try await client.request(method: "POST", path: "/payouts/set_bt_aging_spec", body: request, options: options, operation: "payouts.set_bt_aging_spec", field: "settings", authenticated: true)
     }
