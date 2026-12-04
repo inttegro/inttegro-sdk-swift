@@ -30,9 +30,65 @@ final class PublicAPITests: XCTestCase {
         _ = client.orders
         _ = client.financialAccounts
         _ = client.childrenPolicies
+        _ = client.coupons
+        _ = client.discounts
         _ = client.operatingPolicies
+        _ = client.promotions
         let amount = AmountParams(currency: .ghs, value: 5_000)
         XCTAssertEqual(amount.value, 5_000)
+    }
+
+    func testOfferRequestsPreserveTypedWireShapes() throws {
+        let profile = OfferProfile(name: "Launch offer")
+        let coupon = CreateCouponRequest(
+            code: "WELCOME10",
+            profile: profile,
+            benefits: [CouponBenefitParams(percentOff: CouponPercentOff(percentage: "10"))],
+            promoDefaults: CouponPromoDefaults(duration: CouponDuration(value: 30))
+        )
+        let discount = CreateDiscountRequest(
+            profile: profile,
+            conditions: [],
+            appliesTo: [DiscountAppliesTo(type: "order")],
+            benefit: DiscountBenefitParams(
+                percentOff: DiscountPercentOffParams(percentage: "15")
+            )
+        )
+        let promotion = CreatePromotionRequest(
+            type: .coupon,
+            profile: profile,
+            schedule: PromotionScheduleParams(
+                startsAt: Date(timeIntervalSince1970: 1_765_000_000),
+                visibility: .public
+            ),
+            activation: PromotionActivation(mode: .automatic),
+            priority: 10,
+            coupon: OfferTargetReference(id: "co_123")
+        )
+
+        let couponJSON = try JSONSerialization.jsonObject(
+            with: JSONEncoder.inttegro.encode(coupon)
+        ) as! [String: Any]
+        let discountJSON = try JSONSerialization.jsonObject(
+            with: JSONEncoder.inttegro.encode(discount)
+        ) as! [String: Any]
+        let promotionJSON = try JSONSerialization.jsonObject(
+            with: JSONEncoder.inttegro.encode(promotion)
+        ) as! [String: Any]
+
+        XCTAssertEqual(
+            (((couponJSON["promo_defaults"] as! [String: Any])["duration"] as! [String: Any])["unit"] as? String),
+            "day"
+        )
+        XCTAssertEqual(
+            ((discountJSON["applies_to"] as! [[String: Any]]).first?["type"] as? String),
+            "order"
+        )
+        XCTAssertEqual(promotionJSON["type"] as? String, "coupon")
+        XCTAssertEqual(
+            (promotionJSON["coupon"] as! [String: Any])["id"] as? String,
+            "co_123"
+        )
     }
 
     func testOperatingPolicySelectionUsesPublicWireShape() throws {

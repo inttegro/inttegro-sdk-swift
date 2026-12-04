@@ -3,7 +3,7 @@ import Foundation
 import FoundationNetworking
 #endif
 
-public let inttegroSDKVersion = "0.13.0"
+public let inttegroSDKVersion = "0.14.0"
 
 public struct RequestOptions: Sendable {
     public var idempotencyKey: String?
@@ -154,6 +154,9 @@ public final class Client: @unchecked Sendable {
     public var payouts: Payouts { .init(client: self) }
     public var prices: Prices { .init(client: self) }
     public var products: Products { .init(client: self) }
+    public var coupons: Coupons { .init(client: self) }
+    public var discounts: Discounts { .init(client: self) }
+    public var promotions: Promotions { .init(client: self) }
     public var purchaseIntents: PurchaseIntents { .init(client: self) }
     public var refunds: Refunds { .init(client: self) }
     public var schedules: Schedules { .init(client: self) }
