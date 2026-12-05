@@ -14,7 +14,6 @@ public struct BalanceTransaction: Codable, Sendable, Equatable {
     public var paidAt: Date?
     public var paymentId: String?
     public var payoutId: String?
-    public var payoutConfiguration: PaymentPayoutConfiguration?
     public var pendingAmount: BalanceTransactionAmount?
     public var refundId: String?
     public var spentAmount: BalanceTransactionAmount?
@@ -32,7 +31,6 @@ public struct BalanceTransaction: Codable, Sendable, Equatable {
         paidAt: Date? = nil,
         paymentId: String? = nil,
         payoutId: String? = nil,
-        payoutConfiguration: PaymentPayoutConfiguration? = nil,
 	pendingAmount: BalanceTransactionAmount? = nil,
         refundId: String? = nil,
 	spentAmount: BalanceTransactionAmount? = nil,
@@ -49,7 +47,6 @@ public struct BalanceTransaction: Codable, Sendable, Equatable {
         self.paidAt = paidAt
         self.paymentId = paymentId
         self.payoutId = payoutId
-        self.payoutConfiguration = payoutConfiguration
 	self.pendingAmount = pendingAmount
         self.refundId = refundId
 	self.spentAmount = spentAmount
@@ -68,7 +65,6 @@ public struct BalanceTransaction: Codable, Sendable, Equatable {
         case paidAt = "paid_at"
         case paymentId = "payment_id"
         case payoutId = "payout_id"
-        case payoutConfiguration = "payout_configuration"
 	case pendingAmount = "pending_amount"
         case refundId = "refund_id"
 	case spentAmount = "spent_amount"
