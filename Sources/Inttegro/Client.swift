@@ -3,7 +3,7 @@ import Foundation
 import FoundationNetworking
 #endif
 
-public let inttegroSDKVersion = "0.14.0"
+public let inttegroSDKVersion = "0.15.0"
 
 public struct RequestOptions: Sendable {
     public var idempotencyKey: String?
